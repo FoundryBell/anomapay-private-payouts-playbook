@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Payouts — what the chain shows</title>
+<style>
+:root{--bg:#0c0d10;--panel:#15171c;--line:#262a33;--ink:#f2f0e9;--dim:#a7abb6;--gold:#e8c476;--red:#ff8a7a;--green:#8fe3b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:10px 0 14px;font-weight:650}
+.lede{color:var(--dim);font-size:19px;max-width:640px}
+.toggle{display:flex;gap:8px;margin:34px 0 14px;flex-wrap:wrap}
+button{flex:1;min-width:200px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--dim);font-size:16px;cursor:pointer;text-align:left}
+button b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+button[aria-pressed=true]{border-color:var(--gold);background:#1d1a12}
+.ledger{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ledger header{padding:14px 18px;background:var(--panel);color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;gap:16px;padding:15px 18px;border-top:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.row .who{color:var(--ink)}.amt{white-space:nowrap}.leak{color:var(--red)}.safe{color:var(--green)}
+.verdict{margin:16px 0 0;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.verdict b{color:var(--gold)}
+h2{margin:44px 0 10px;font-size:24px}p,li{color:var(--dim)}b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;font-size:15px}
+ol li{margin:8px 0}footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+a{color:var(--gold)}
+</style></head><body><main>
+<div class="kicker">Private Payouts Playbook · Foundry Bell</div>
+<h1>Every on-chain payout is a press release.</h1>
+<p class="lede">One payroll, five contributors. Flip the switch and watch what a stranger on the internet can read.</p>
+
+<div class="toggle" role="group" aria-label="Observer view">
+<button id="btn-public" aria-pressed="true"><b>Paid in public</b>Normal ERC-20 transfers</button>
+<button id="btn-shielded" aria-pressed="false"><b>Paid through AnomaPay</b>Shielded pool transfers</button>
+</div>
+
+<section class="ledger" aria-live="polite">
+<header><span id="ledger-title">What any observer sees — block explorer</span><span>December payroll</span></header>
+<div id="rows"></div>
+</section>
+<p class="verdict" id="verdict"></p>
+
+<h2>The three moves</h2>
+<div class="grid">
+<div class="card"><h3>1 · Shield</h3><p>Deposit ERC-20s into the pool. This step is public — so shield early, in round amounts, never the exact payout five minutes before payday.</p></div>
+<div class="card"><h3>2 · Transfer</h3><p>Pay inside the pool. No public record links payer to payee, and no amount shows.</p></div>
+<div class="card"><h3>3 · Unshield</h3><p>Each recipient withdraws when and where they choose. Time and amount are decoupled from the deposit, so the link breaks.</p></div>
+</div>
+
+<h2>Where it earns its keep</h2>
+<div class="grid">
+<div class="card"><h3>Contributor payroll</h3><p>One public deposit. Nobody — including the other contributors — can see anyone else's pay.</p></div>
+<div class="card"><h3>Bounty prizes</h3><p>Shield the prize pool at announcement: the visible pool total proves the funds exist. Winners are paid privately and disclose only if they want to.</p></div>
+<div class="card"><h3>Commission splits</h3><p>Revenue lands publicly, the editor's 30% moves privately. Their income never becomes an anchor for the next negotiation.</p></div>
+<div class="card"><h3>Sensitive donations</h3><p>Where public linkage is dangerous, amount-and-timing correlation defeats fresh wallets. A pool is the actual fix.</p></div>
+</div>
+
+<h2>Rules that make the privacy real</h2>
+<ol>
+<li><b>Shield early, shield round.</b> Deposits are public; round amounts ahead of need break amount-matching.</li>
+<li><b>Never unshield the exact amount immediately.</b> Vary time and amount — the two correlation axes.</li>
+<li><b>One pool identity per role.</b> Payroll, prizes, personal: separate, so one disclosure leaks nothing else.</li>
+<li><b>Test small first.</b> A small confirmed transfer before any real payout to a new recipient.</li>
+<li><b>Keep your own records.</b> The pool hides the public link, not your tax or bookkeeping obligations.</li>
+</ol>
+
+<footer>
+<p><b>Honest notes.</b> AnomaPay is a live shielded-transfer network for ERC-20s (Ethereum, BNB Chain, Arbitrum, Monad, Stable per its docs, Dec 2026), with gas abstraction so recipients don't need a gas token first. Its proving stack had a real vulnerability in the RISC Zero layer; it was patched and service restored. We keep that in, deliberately: a payout tool that hides its incident history isn't one a community should trust. Start small, verify, scale.</p>
+<p>Demo explainer written from <a href="https://docs.anoma.net">docs.anoma.net</a> and <a href="https://anomapay.app">anomapay.app</a>. No private transfers were executed for this page; flows are to be verified against the live app before final submission. Foundry Bell, December 2026.</p>
+</footer>
+</main>
+<script>
+const people=[["Editor","1,240"],["Illustrator","860"],["Producer","2,100"],["Moderator","430"],["Translator","610"]];
+const rows=document.getElementById('rows'),verdict=document.getElementById('verdict'),title=document.getElementById('ledger-title');
+const bp=document.getElementById('btn-public'),bs=document.getElementById('btn-shielded');
+function render(shielded){
+  bp.setAttribute('aria-pressed',String(!shielded));bs.setAttribute('aria-pressed',String(shielded));
+  title.textContent=shielded?"What any observer sees — the pool":"What any observer sees — block explorer";
+  rows.innerHTML=shielded
+    ? `<div class="row"><span class="who">Pool total balance</span><span class="amt safe">public</span></div>
+       <div class="row"><span>Deposit · 0x8f…c41a · last Tuesday</span><span class="amt">6,000</span></div>
+       <div class="row"><span>Internal transfers ×5</span><span class="amt safe">not visible</span></div>
+       <div class="row"><span>Withdrawals · various wallets, various days</span><span class="amt safe">unlinked</span></div>`
+    : people.map(([n,a])=>`<div class="row"><span><span class="who">Foundry Bell treasury</span> → ${n}'s wallet</span><span class="amt leak">${a} USDC</span></div>`).join('');
+  verdict.innerHTML=shielded
+    ? "<b>Observer learns:</b> a pool exists, someone deposited 6,000 last week, some wallets withdrew sometime. Who got paid, and how much? Nothing."
+    : "<b>Observer learns:</b> exactly what each person earned, which wallet is theirs forever, the treasury's runway, and who to undercut next negotiation.";
+}
+bp.onclick=()=>render(false);bs.onclick=()=>render(true);render(false);
+</script></body></html>
